@@ -1,0 +1,79 @@
+[
+    {
+        "groupId": "def-001",
+        "name": "Alpha Squad",
+        "members": [
+            "alice",
+            "bob"
+        ]
+    },
+    {
+        "groupId": "def-002",
+        "name": "Bravo Team",
+        "members": [
+            "charlie",
+            "dave"
+        ]
+    },
+    {
+        "groupId": "grp-midnight",
+        "name": "Midnight Runners",
+        "members": [
+            "alice",
+            "eve"
+        ]
+    },
+    {
+        "groupId": "grp-cardano",
+        "name": "Cardano Developers",
+        "members": [
+            "bob",
+            "charlie"
+        ]
+    },
+    {
+        "groupId": "grp-privacy",
+        "name": "Privacy Advocates",
+        "members": [
+            "alice",
+            "dave"
+        ]
+    },
+    {
+        "groupId": "grp-nft",
+        "name": "NFT Collectors",
+        "members": [
+            "eve",
+            "bob"
+        ]
+    },
+    {
+        "groupId": "grp-defi",
+        "name": "DeFi Degens",
+        "members": [
+            "charlie",
+            "alice"
+        ]
+    },
+    {
+        "groupId": "grp-dao",
+        "name": "Governance DAO",
+        "members": [
+            "dave",
+            "eve"
+        ]
+    },
+    {
+        "groupId": "grp-meme",
+        "name": "Meme Lords",
+        "members": [
+            "bob",
+            "dave"
+        ]
+    },
+    {
+        "groupId": "public",
+        "name": "Public Weave",
+        "members": []
+    }
+]

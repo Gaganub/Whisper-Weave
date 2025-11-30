@@ -1,0 +1,59 @@
+export contract WhisperWeave {
+  // State to store the collaborative stories
+  ledger stories: Map<Bytes, Story>;
+
+  export type Story = {
+    whispers: List<Bytes>; // List of encrypted whispers
+    contributors: List<Bytes>; // List of contributor public keys (to ensure uniqueness if needed)
+    is_complete: Boolean;
+  }
+
+  // Constructor to initialize the contract
+  constructor() {
+    stories = new Map<Bytes, Story>();
+  }
+
+  // Circuit to contribute a whisper to a story
+  export circuit contribute(story_id: Bytes, encrypted_whisper: Bytes, contributor_pk: Bytes): Void {
+    const story = stories.get(story_id, { 
+      whispers: new List<Bytes>(), 
+      contributors: new List<Bytes>(), 
+      is_complete: false 
+    });
+
+    // Check if story is already complete
+    if (story.is_complete) {
+      // In a real ZK circuit, we would constrain this, here we just return
+      return;
+    }
+
+    // Add the new whisper
+    const new_whispers = story.whispers.cons(encrypted_whisper);
+    const new_contributors = story.contributors.cons(contributor_pk);
+
+    // Check if we have reached 5 whispers
+    // Note: List.length() might not be directly available in all Compact versions, 
+    // so we might track count separately in a real deployment.
+    // For this prototype, we assume we can check the length.
+    const is_now_complete = new_whispers.length() >= 5;
+
+    stories.insert(story_id, {
+      whispers: new_whispers,
+      contributors: new_contributors,
+      is_complete: is_now_complete
+    });
+  }
+
+  // Circuit to reveal the story (only works if complete)
+  export circuit reveal_story(story_id: Bytes): List<Bytes> {
+    const story = stories.get(story_id);
+    
+    if (story.is_complete) {
+      return story.whispers;
+    } else {
+      // Return empty list if not complete (privacy preservation)
+      return new List<Bytes>();
+    }
+  }
+}
+
